@@ -2,11 +2,7 @@
 <suite name="QA13 Final Project Suite">
 
     <!-- UI testləri yazılandan sonra bura class-ları əlavə edəcəyik -->
-    <test name="Setup Check">
-        <classes>
-            <class name="ui.SetupCheckTest"/>
-        </classes>
-    </test>
+
     <!-- API testləri yazılandan sonra bura class-ları əlavə edəcəyik -->
 
 </suite>
