@@ -9,6 +9,10 @@ public class LoginPage extends BasePage{
     private final By loginButton=By.cssSelector("button[data-qa='login-button']");
     private final By errorMessage=By.xpath("//p[text()='Your email or password is incorrect!']");
 
+    private final By signupNameInput = By.name("name");
+    private final By signupEmailInput = By.cssSelector("input[data-qa='signup-email']");
+    private final By signupButton = By.cssSelector("button[data-qa='signup-button']");
+
     public LoginPage(WebDriver driver) {
         super(driver);
     }
@@ -20,6 +24,13 @@ public class LoginPage extends BasePage{
     }
     public String getErrorMessage(){
         return getText(errorMessage);
+    }
+
+    public SignupPage startSignup(String name, String email){
+        type(signupNameInput, name);
+        type(signupEmailInput, email);
+        click(signupButton);
+        return new SignupPage(driver);
     }
 }
 

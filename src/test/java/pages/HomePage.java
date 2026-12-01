@@ -6,6 +6,7 @@ import org.openqa.selenium.WebDriver;
 
 public class HomePage extends BasePage{
     private final By signLoginLink=By.cssSelector("a[href='/login']");
+    private final By loggedInLabel = By.xpath("//a[contains(.,'Logged in as')]");
 
     public HomePage(WebDriver driver) {
         super(driver);
@@ -14,5 +15,8 @@ public class HomePage extends BasePage{
     public LoginPage goToLoginPage(){
         click(signLoginLink);
         return new LoginPage(driver);
+    }
+    public String getLoggedInText() {
+        return getText(loggedInLabel);
     }
 }
