@@ -5,6 +5,7 @@ import org.openqa.selenium.ElementClickInterceptedException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import utils.AdHandler;
 
@@ -35,5 +36,14 @@ public class BasePage {
 
     protected String getText(By locator) {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator)).getText();
+    }
+
+    protected void selectByValue(By locator, String value){
+        Select select=new Select(wait.until(ExpectedConditions.visibilityOfElementLocated(locator)));
+        select.selectByValue(value);
+    }
+    protected void selectByVisibleText(By locator, String text){
+        Select select =new Select(wait.until(ExpectedConditions.visibilityOfElementLocated(locator)));
+        select.selectByVisibleText(text);
     }
 }
