@@ -1,8 +1,14 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="QA13 Final Project Suite">
 
-    <!-- UI testləri yazılandan sonra bura class-ları əlavə edəcəyik -->
+    <parameter name="browser" value="chrome"/>
 
-    <!-- API testləri yazılandan sonra bura class-ları əlavə edəcəyik -->
+    <test name="UI Tests">
+        <classes>
+            <class name="ui.LoginTest"/>
+        </classes>
+    </test>
+
+    <!-- API testləri yazılandan sonra bura API test blokunu əlavə edəcəyik -->
 
 </suite>
