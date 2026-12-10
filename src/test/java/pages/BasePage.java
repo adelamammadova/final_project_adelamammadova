@@ -46,4 +46,7 @@ public class BasePage {
         Select select =new Select(wait.until(ExpectedConditions.visibilityOfElementLocated(locator)));
         select.selectByVisibleText(text);
     }
+    public String getCurrentUrl() {
+        return driver.getCurrentUrl();
+    }
 }

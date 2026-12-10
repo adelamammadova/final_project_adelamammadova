@@ -19,4 +19,10 @@ public class HomePage extends BasePage{
     public String getLoggedInText() {
         return getText(loggedInLabel);
     }
+    private final By logoutLink = By.cssSelector("a[href='/logout']");
+
+    public LoginPage logout() {
+        click(logoutLink);
+        return new LoginPage(driver);
+    }
 }

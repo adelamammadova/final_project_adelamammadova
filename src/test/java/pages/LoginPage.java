@@ -5,7 +5,7 @@ import org.openqa.selenium.WebDriver;
 
 public class LoginPage extends BasePage{
     private final By emailInput= By.cssSelector("input[data-qa='login-email']");
-    private final By PasswordInput= By.cssSelector("input[data-qa='login-password']");
+    private final By passwordInput= By.cssSelector("input[data-qa='login-password']");
     private final By loginButton=By.cssSelector("button[data-qa='login-button']");
     private final By errorMessage=By.xpath("//p[text()='Your email or password is incorrect!']");
 
@@ -18,7 +18,7 @@ public class LoginPage extends BasePage{
     }
     public LoginPage submitInvalidLogin(String email, String password){
         type(emailInput, email);
-        type(PasswordInput, password);
+        type(passwordInput, password);
         click(loginButton);
         return this;
     }
@@ -31,6 +31,12 @@ public class LoginPage extends BasePage{
         type(signupEmailInput, email);
         click(signupButton);
         return new SignupPage(driver);
+    }
+    public HomePage loginAs(String email, String password) {
+        type(emailInput, email);
+        type(passwordInput, password);
+        click(loginButton);
+        return new HomePage(driver);
     }
 }
 
