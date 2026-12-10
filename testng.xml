@@ -10,6 +10,10 @@
         </classes>
     </test>
 
-    <!-- API testləri yazılandan sonra bura API test blokunu əlavə edəcəyik -->
+    <test name="API Tests">
+        <classes>
+            <class name="api.ProductApiTest"/>
+        </classes>
+    </test>
 
 </suite>
