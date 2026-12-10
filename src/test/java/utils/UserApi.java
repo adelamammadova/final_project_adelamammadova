@@ -11,9 +11,9 @@ import static io.restassured.RestAssured.given;
 
 public class UserApi {
 
-    private static final String API_URL = "https://automationexercise.com/api";
+    public static final String API_URL = "https://automationexercise.com/api";
 
-    public static void createAccount(String email, String password) {
+    public static Map<String, String> buildAccountParams(String email, String password) {
         Map<String, String> params = new HashMap<>();
         params.put("name", "Adela");
         params.put("email", email);
@@ -33,9 +33,14 @@ public class UserApi {
         params.put("city", "Toronto");
         params.put("mobile_number", "501234567");
 
+        return params;
+    }
+
+    public static void createAccount(String email, String password) {
+
         Response response = given()
                 .baseUri(API_URL)
-                .formParams(params)
+                .formParams(buildAccountParams(email, password))
                 .when()
                 .post("/createAccount");
 
