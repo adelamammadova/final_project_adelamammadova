@@ -25,4 +25,9 @@ public class HomePage extends BasePage{
         click(logoutLink);
         return new LoginPage(driver);
     }
+    protected final By productsLink=By.cssSelector("a[href='/products']");
+    public ProductsPage goToProductsPage(){
+        click(productsLink);
+        return new ProductsPage(driver);
+    }
 }
