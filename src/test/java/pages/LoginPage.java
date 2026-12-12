@@ -8,6 +8,7 @@ public class LoginPage extends BasePage{
     private final By passwordInput= By.cssSelector("input[data-qa='login-password']");
     private final By loginButton=By.cssSelector("button[data-qa='login-button']");
     private final By errorMessage=By.xpath("//p[text()='Your email or password is incorrect!']");
+    private final By signupErrorMessage = By.xpath("//p[contains(text(),'already exist')]");
 
     private final By signupNameInput = By.name("name");
     private final By signupEmailInput = By.cssSelector("input[data-qa='signup-email']");
@@ -26,11 +27,21 @@ public class LoginPage extends BasePage{
         return getText(errorMessage);
     }
 
-    public SignupPage startSignup(String name, String email){
+    private void submitSignupForm(String name, String email){
         type(signupNameInput, name);
         type(signupEmailInput, email);
         click(signupButton);
+    }
+    public SignupPage startSignup(String name, String email){
+        submitSignupForm(name,email);
         return new SignupPage(driver);
+    }
+    public LoginPage submitSignupExpectingError(String name, String email){
+        submitSignupForm(name,email);
+        return this;
+    }
+    public String getSignupErrorMessage() {
+        return getText(signupErrorMessage);
     }
     public HomePage loginAs(String email, String password) {
         type(emailInput, email);
@@ -38,5 +49,6 @@ public class LoginPage extends BasePage{
         click(loginButton);
         return new HomePage(driver);
     }
+
 }
 

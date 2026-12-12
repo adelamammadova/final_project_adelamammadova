@@ -56,4 +56,13 @@ public class LoginTest extends BaseTest {
         Assert.assertTrue(loginPage.getCurrentUrl().contains("/login"),
                 "User was not redirected to login page after logout. URL: " + loginPage.getCurrentUrl());
     }
+    @Test(groups={"ui","regression"}, priority =  4)
+    public void verifySignupWithExistingEmailShowsError(){
+        LoginPage loginPage =new HomePage(driver).goToLoginPage();
+        loginPage.submitSignupExpectingError("Adela",email);
+
+        Assert.assertEquals(loginPage.getSignupErrorMessage(),
+                "Email Address already exist!",
+                "Error message for existing email is not as expected. Email: " + email);
+    }
 }
