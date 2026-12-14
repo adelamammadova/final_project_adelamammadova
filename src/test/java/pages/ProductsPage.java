@@ -37,7 +37,7 @@ public class ProductsPage extends BasePage {
         click(viewCartLink);
         return new CartPage(driver);
     }
-    public ProductsPage searchfor(String word){
+    public ProductsPage searchFor(String word){
         type(searchInput,word);
         click(searchButton);
         wait.until(ExpectedConditions.urlContains("search="));

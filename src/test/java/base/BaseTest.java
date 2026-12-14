@@ -9,6 +9,7 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
 import utils.AdHandler;
+import utils.Config;
 
 import java.time.Duration;
 
@@ -16,7 +17,7 @@ public class BaseTest {
 
     protected WebDriver driver;
     protected WebDriverWait wait;
-    protected static final String BASE_URL = "https://automationexercise.com";
+
 
     @Parameters("browser")
     @BeforeMethod(alwaysRun = true)
@@ -24,7 +25,7 @@ public class BaseTest {
         driver = createDriver(browser);
         driver.manage().window().maximize();
         wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        driver.get(BASE_URL);
+        driver.get(Config.BASE_URL);
         AdHandler.removeAds(driver);
     }
 

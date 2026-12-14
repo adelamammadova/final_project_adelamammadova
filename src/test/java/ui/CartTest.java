@@ -23,7 +23,7 @@ public class CartTest extends BaseTest {
         softAssert.assertEquals(cartPage.getProductPrice(), expectedPrice,
                 "Product price in cart does not match the product page");
         softAssert.assertEquals(cartPage.getProductQuantity(), "1",
-                "roduct quantity in cart is not 1");
+                "Product quantity in cart is not 1");
         softAssert.assertAll();
     }
 }

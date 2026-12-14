@@ -9,6 +9,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import utils.AdHandler;
+import utils.Config;
 
 import java.time.Duration;
 
@@ -53,5 +54,9 @@ public class BasePage {
     protected void hover(By locator){
         WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
         new Actions(driver).moveToElement(element).perform();
+    }
+    protected void openPage(String path) {
+        driver.get(Config.BASE_URL + path);
+        AdHandler.removeAds(driver);
     }
 }
