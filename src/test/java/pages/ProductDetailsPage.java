@@ -13,6 +13,9 @@ public class ProductDetailsPage extends BasePage{
             By.xpath("//div[@class='product-information']//p[contains(.,'Availability')]");
     private final By brand=
             By.xpath("//div[@class='product-information']//p[contains(.,'Brand')]");
+    private final By quantityInput = By.id("quantity");
+    private final By addToCartButton = By.cssSelector("button.cart");
+    private final By viewCartLink = By.cssSelector("#cartModal a[href='/view_cart']");
 
     public ProductDetailsPage(WebDriver driver) {
         super(driver);
@@ -31,6 +34,18 @@ public class ProductDetailsPage extends BasePage{
     }
     public String getBrand(){
         return getText(brand);
+    }
+    public ProductDetailsPage setQuantity(String quantity){
+        type(quantityInput, quantity);
+        return this;
+    }
+    public ProductDetailsPage addToCart(){
+        click(addToCartButton);
+        return this;
+    }
+    public CartPage goToCart(){
+        click(viewCartLink);
+        return new CartPage(driver);
     }
 
 }
