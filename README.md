@@ -58,6 +58,8 @@ The browser is set in `testng.xml` (`chrome` or `safari`).
 - Ads are handled by opening pages by direct URL and removing ad elements.
 - The API returns HTTP 200 for most requests, so tests check both the HTTP status and `responseCode` in the body.
 - Accounts created by tests are deleted after the tests.
+- Add a product with quantity 4 and check the quantity in the cart
+- Remove a product from the cart
 
 ## Test results
 ![Test results](screenshots/test-results.png)
