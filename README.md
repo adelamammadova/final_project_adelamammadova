@@ -29,7 +29,7 @@ mvn clean test
 ```
 Or in IntelliJ IDEA: right click `testng.xml` and select Run.
 
-The browser is set in `testng.xml` (`chrome` or `safari`).
+The browser is set in testng.xml (chrome).
 
 ## Automated tests
 
@@ -55,7 +55,7 @@ The browser is set in `testng.xml` (`chrome` or `safari`).
 - Page Object Model is used: locators are private and tests contain no `findElement`.
 - Explicit waits only, no `Thread.sleep()`.
 - Every registration test uses a new unique email, which is written to the log.
-- Ads are handled by opening pages by direct URL and removing ad elements.
+- Ads are handled by opening pages by direct URL, blocking ad domains in Chrome and removing ad elements.
 - The API returns HTTP 200 for most requests, so tests check both the HTTP status and `responseCode` in the body.
 - Accounts created by tests are deleted after the tests.
 - Add a product with quantity 4 and check the quantity in the cart

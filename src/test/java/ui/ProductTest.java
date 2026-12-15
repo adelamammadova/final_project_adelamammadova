@@ -5,8 +5,8 @@ import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 import pages.HomePage;
-import pages.ProductsPage;
 import pages.ProductDetailsPage;
+import pages.ProductsPage;
 
 import java.util.List;
 
