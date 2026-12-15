@@ -44,7 +44,9 @@ public class BaseTest {
                 options.addArguments("--host-resolver-rules="
                         + "MAP *.doubleclick.net 127.0.0.1,"
                         + "MAP *.googlesyndication.com 127.0.0.1,"
-                        + "MAP *.googleadservices.com 127.0.0.1");
+                        + "MAP *.googleadservices.com 127.0.0.1,"
+                        + "MAP *.googletagservices.com 127.0.0.1,"
+                        + "MAP adservice.google.com 127.0.0.1");
                 return new ChromeDriver(options);
             case "safari":
                 return new SafariDriver();
