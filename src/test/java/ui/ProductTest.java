@@ -6,6 +6,7 @@ import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 import pages.HomePage;
 import pages.ProductsPage;
+import pages.ProductDetailsPage;
 
 import java.util.List;
 
@@ -35,5 +36,28 @@ public class ProductTest extends BaseTest {
         }
         softAssert.assertAll();
     }
+
+    @Test(groups =  {"ui", "regression"})
+    public void verifyProductDetailsAreDisplayed(){
+        ProductsPage productsPage = new HomePage(driver).goToProductsPage();
+    String expectedName=productsPage.getFirstProductName();
+    String expectedPrice=productsPage.getFirstProductPrice();
+
+    ProductDetailsPage details=productsPage.openFirstProductDetails();
+
+    SoftAssert softAssert=new SoftAssert();
+    softAssert.assertEquals(details.getProductName(),expectedName,
+            "Product name on details page does not match the list");
+    softAssert.assertEquals(details.getProductPrice(),expectedPrice,
+            "Product price on details page does not match the list");
+    softAssert.assertTrue(details.getCategory().startsWith("Category:"),
+            "Category is not displayed. Actual:"  + details.getCategory());
+    softAssert.assertTrue(details.getAvailability().startsWith("Availability:"),
+            "Availability is not displayed. Actual: "+ details.getAvailability());
+    softAssert.assertTrue(details.getBrand().startsWith("Brand"),
+            "Brand is not displayed. Actual: "+details.getBrand());
+    softAssert.assertAll();
+    }
+
 
 }

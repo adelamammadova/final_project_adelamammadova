@@ -7,6 +7,8 @@
         <classes>
             <class name="ui.LoginTest"/>
             <class name="ui.RegisterTest"/>
+            <class name="ui.ProductTest"/>
+            <class name="ui.CartTest"/>
         </classes>
     </test>
 

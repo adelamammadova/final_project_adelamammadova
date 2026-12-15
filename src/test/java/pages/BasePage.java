@@ -37,7 +37,8 @@ public class BasePage {
     }
 
     protected String getText(By locator) {
-        return wait.until(ExpectedConditions.visibilityOfElementLocated(locator)).getText();
+        String text = wait.until(ExpectedConditions.visibilityOfElementLocated(locator)).getText();
+        return text.replace('\u00A0', ' ').trim();
     }
 
     protected void selectByValue(By locator, String value){
@@ -58,5 +59,9 @@ public class BasePage {
     protected void openPage(String path) {
         driver.get(Config.BASE_URL + path);
         AdHandler.removeAds(driver);
+    }
+    protected String getDomAttribute(By locator, String attribute) {
+        return wait.until(ExpectedConditions.presenceOfElementLocated(locator))
+                .getDomAttribute(attribute);
     }
 }

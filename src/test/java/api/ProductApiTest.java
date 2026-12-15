@@ -8,6 +8,7 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import utils.ApiAssert;
+import utils.Config;
 
 import java.util.List;
 
@@ -16,7 +17,7 @@ import static io.restassured.RestAssured.given;
 public class ProductApiTest {
     @BeforeClass (alwaysRun = true)
     public void setUp() {
-        RestAssured.baseURI="https://automationexercise.com/api";
+        RestAssured.baseURI = Config.API_URL;
     }
     @Test(groups = {"api", "smoke"})
     public void verifyGetProductsListReturnsProducts(){

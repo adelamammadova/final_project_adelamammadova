@@ -11,7 +11,7 @@ public class SignupPage extends BasePage{
     private final By monthsSelect = By.id("months");
     private final By yearsSelect = By.id("years");
     private final By newsletterCheckbox = By.id("newsletter");
-    private final By optinCheckbox = By.id("optin");
+    private final By optionCheckbox = By.id("optin");
     private final By firstNameInput = By.id("first_name");
     private final By lastNameInput = By.id("last_name");
     private final By addressInput = By.id("address1");
@@ -41,7 +41,7 @@ public class SignupPage extends BasePage{
     }
     public SignupPage subscribeToOffer() {
         click(newsletterCheckbox);
-        click(optinCheckbox);
+        click(optionCheckbox);
         return this;
     }
     public SignupPage fillName(String firstName, String lastName) {

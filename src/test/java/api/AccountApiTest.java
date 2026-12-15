@@ -8,6 +8,7 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 import utils.ApiAssert;
+import utils.Config;
 import utils.TestDataUtil;
 import utils.UserApi;
 
@@ -21,7 +22,7 @@ public class AccountApiTest {
 
     @BeforeClass  (alwaysRun = true)
     public void setUp() {
-        RestAssured.baseURI = UserApi.API_URL;
+        RestAssured.baseURI = Config.API_URL;
         email = TestDataUtil.generateUniqueEmail();
 
     }

@@ -10,6 +10,7 @@ import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
 import utils.AdHandler;
 import utils.Config;
+import org.openqa.selenium.chrome.ChromeOptions;
 
 import java.time.Duration;
 
@@ -39,7 +40,12 @@ public class BaseTest {
     private WebDriver createDriver(String browser) {
         switch (browser.toLowerCase()) {
             case "chrome":
-                return new ChromeDriver();
+                ChromeOptions options = new ChromeOptions();
+                options.addArguments("--host-resolver-rules="
+                        + "MAP *.doubleclick.net 127.0.0.1,"
+                        + "MAP *.googlesyndication.com 127.0.0.1,"
+                        + "MAP *.googleadservices.com 127.0.0.1");
+                return new ChromeDriver(options);
             case "safari":
                 return new SafariDriver();
             default:

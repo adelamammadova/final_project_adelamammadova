@@ -18,6 +18,7 @@ public class ProductsPage extends BasePage {
     private final By searchButton=By.id("submit_search");
     private final By resultsTitle=By.cssSelector(".features_items h2.title");
     private final By productNames=By.cssSelector(".features_items .productinfo p");
+    private final By firstProductViewLink=By.cssSelector(".features_items a[href^='/product_details']");
 
     public ProductsPage(WebDriver driver) {
         super(driver);
@@ -53,5 +54,11 @@ public class ProductsPage extends BasePage {
             names.add(element.getText());
         }
         return names;
+    }
+
+    public ProductDetailsPage openFirstProductDetails() {
+        String path = getDomAttribute(firstProductViewLink, "href");
+        openPage(path);
+        return new ProductDetailsPage(driver);
     }
 }

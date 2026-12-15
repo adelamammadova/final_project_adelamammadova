@@ -11,7 +11,7 @@ import static io.restassured.RestAssured.given;
 
 public class UserApi {
 
-    public static final String API_URL = "https://automationexercise.com/api";
+    public static final String API_URL = Config.API_URL;
 
     public static Map<String, String> buildAccountParams(String email, String password) {
         Map<String, String> params = new HashMap<>();
